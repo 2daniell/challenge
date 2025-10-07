@@ -42,6 +42,12 @@ Um backend moderno para gerenciamento de tarefas, desenvolvido com **TypeScript*
 2. Suba os containers e construa a aplicação usando Docker Compose:
 
     ```bash
+    docker compose up --build
+    ```
+
+    Ou, se não funcionar, use:
+
+    ```bash
     docker-compose up --build
     ```
     
