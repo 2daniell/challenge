@@ -1,9 +1,11 @@
 import express from "express"
+import { router as userRoutes } from "./routes/user.route.js";
 
 const server = express()
 const SERVER_PORT = process.env.PORT || 3000;  
 
 server.use(express.json());
+server.use(userRoutes)
 
 server.listen(SERVER_PORT, () => {
     console.log(

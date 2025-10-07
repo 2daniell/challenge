@@ -8,6 +8,7 @@ RUN npm install
 
 COPY . .
 
+RUN npx prisma generate
 RUN npm run build
 
 FROM node:22-alpine
@@ -20,8 +21,8 @@ RUN npm install --production
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/src/generated ./dist/generated
 
 EXPOSE 3000
 
-RUN npx prisma generate
 CMD ["node", "start"]
