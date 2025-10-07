@@ -1,0 +1,15 @@
+import express from "express"
+
+const server = express()
+const SERVER_PORT = process.env.PORT || 3000;  
+
+server.use(express.json());
+
+server.listen(SERVER_PORT, () => {
+    console.log(
+        'Server started successfully!\n' +
+        `Listening on port: ${SERVER_PORT}\n\n` +
+        `API Documentation available at: http://localhost:${SERVER_PORT}/docs\n\n`
+    );
+})
+
